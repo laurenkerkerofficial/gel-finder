@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model EnergyGel {
+  id              String   @id @default(cuid())
+  brand           String
+  gelName         String
+  flavour         String
+  pricePerGel     Float?
+  countryOfOrigin String?
+  caffeinated     Boolean  @default(false)
+  hydrogel        Boolean  @default(false)
+  carbsG          Int?
+  calories        Int?
+  sodiumMg        Int?
+  productUrl      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  brandRecord     Brand    @relation(fields: [brand], references: [name])
+
+  @@index([brand])
+  @@index([countryOfOrigin])
+  @@index([caffeinated])
+  @@index([hydrogel])
+  @@index([pricePerGel])
+  @@index([gelName])
+  @@index([flavour])
+}
+
+model Brand {
+  id      String      @id @default(cuid())
+  name    String      @unique
+  country String?
+  website String?
+  gels    EnergyGel[]
+}
